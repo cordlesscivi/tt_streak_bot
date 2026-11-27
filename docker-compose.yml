@@ -1,0 +1,17 @@
+services:
+  tiktok-streak-bot:
+    build: .
+    container_name: tiktok-streak-bot
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+      - ./data/cookies.json:/app/cookies.json:ro
+      - ./data/config.json:/app/config.json:ro
+      - ./src:/app/src:ro
+    environment:
+      - TZ=${TZ:-Europe/Kaliningrad}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
