@@ -2,16 +2,13 @@ name: Daily TikTok DM
 
 on:
   schedule:
-    # Запуск каждый день в 10:00 UTC (13:00 по Москве)
-    - cron: '0 10 * * *'
+    # Каждый день в 10:17 UTC (13:17 по Москве)
+    - cron: '17 10 * * *' 
   workflow_dispatch: # Кнопка для ручного запуска
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    env:
-      # Эта строка говорит Python'у, где искать папку tiktok_bot
-      PYTHONPATH: ./src 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,5 +21,18 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # Страховка: создаем папку data, если ее вдруг нет
+      - name: Create data directory
+        run: mkdir -p data
+
+      # Создаем cookies.json из секрета
+      - name: Restore cookies.json
+        run: echo '${{ secrets.COOKIES_JSON }}' > data/cookies.json
+
+      # Создаем config.json из секрета
+      - name: Restore config.json
+        run: echo '${{ secrets.CONFIG_JSON }}' > data/config.json
+
+      # Запускаем бота
       - name: Run bot in oneshot mode
-        run: PYTHONPATH=./src python main.py --oneshot
+        run: python main.py --oneshot
