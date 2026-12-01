@@ -14,31 +14,6 @@ Automated TikTok streak keeper and message dispatcher using TikTok's Protobuf AP
 - Dispatches configured messages immediately to all streak contacts when invoked with `--force`.
 - Keeps session tokens in memory during execution without writing credentials to `.env` files.
 
-## Run with Docker Compose
-
-```bash
-git clone https://github.com/theremila/tiktok-streak-bot.git
-cd tiktok-streak-bot
-cp data/config.example.json data/config.json
-# Export your TikTok cookies into data/cookies.json
-docker compose up -d --build
-```
-
-The service runs in the timezone configured by `TZ` in [docker-compose.yml](docker-compose.yml). Set it to the intended local timezone before starting the container.
-
-To run a single cycle deliberately:
-
-```bash
-docker compose run --rm tiktok-streak-bot python -u main.py --oneshot
-```
-
-To force-send a streak message to all active streak contacts immediately:
-
-```bash
-docker compose run --rm tiktok-streak-bot python -u main.py --force
-```
-
-Stop the scheduler with `docker compose down`.
 
 ## TikTok session cookies
 
